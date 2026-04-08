@@ -1,0 +1,33 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and game progress",
+      "type": "object",
+      "properties": {
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "gameState": {
+          "type": "object"
+        },
+        "hasStarted": {
+          "type": "boolean"
+        },
+        "lastUpdated": {
+          "type": "number"
+        }
+      },
+      "required": ["messages", "gameState", "hasStarted", "lastUpdated"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Stores game progress for each user"
+    }
+  }
+}
